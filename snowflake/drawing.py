@@ -17,6 +17,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
+from . import arms
 from . import geometry as G
 from .art import polys as _polys
 
@@ -422,13 +423,23 @@ def sheet1(cfg, L, info, regs, vols, outdir):
     sh.callout(P(lc[0] + 2.6 * math.cos(a), lc[1] + 2.6 * math.sin(a)), (P(x1, 0)[0] - 30, 24.0),
                ["LOOP HOLE Ø5.2 THRU"], arrow=True)
     lb = L["logo"][0].bounds
-    sh.callout(P(6.0, -6.2), (150.0, 62.0),
+    # the chip callout's leader leaves the chip between two legs and runs out through the open gap between
+    # the 0 and 45 degree arms, crossing no trace or pad (checked below)
+    chip_lead = sh.n + 1
+    sh.callout(P(6.0, 3.3), (150.0, 62.0),
                ["CHIP 14 x 14 x 1.2, %s° DRAFT, %s x 45° CORNER BEVELS" % (fmt(G.CHIP_DRAFT), fmt(G.CHIP_BEVEL)),
                 "PIN-1 DOT Ø1.2 x 0.2 DEEP",
                 "20 LEGS 0.9 x 3.2 x %s, %s UNDER THE CHIP, 0.2 INTO THE BOARD" % (fmt(G.LEG_H), fmt(G.LEG_IN)),
                 "LOGO (logo.svg) %.1f TALL, %s DEEP; TEXT \"%s\" %s DEEP (WHITE)"
                 % (lb[3] - lb[1], fmt(G.LOGO_D), cfg["text"], fmt(G.TEXT_D)),
                 "FRONT TRACES: ONE LINE 0.42 WIDE, %s (WHITE)" % zr(BOARD - G.LH, BOARD)])
+
+    lead = [l for o, l in sh.leaders if o == chip_lead][0]
+    model = affinity.scale(affinity.translate(lead, -ox, -oy), 1 / s, -1 / s, origin=(0, 0))
+    pad = box(-arms.SQ, -arms.SQ, arms.SQ, arms.SQ)            # the square the chip sits on
+    off_chip = model.intersection(body.difference(pad.buffer(0.01)))
+    check(off_chip.length < 1e-6, "front view: past the chip's pad, the chip callout's leader crosses no "
+          "arm, trace or pad (%.2f mm on them)" % off_chip.length)
 
     # ---- section A-A, 2:1
     sec = section(regs, "y", 0.0)
