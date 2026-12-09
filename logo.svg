@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Chip-top logo for the PCB snowflake ornament: a plain Christmas tree silhouette.
+     Swap this file for your own: any filled shapes work. Only the outline matters (colors are ignored);
+     build.py scales it to logo_height in config.json and inlays it in white. Keep details at least
+     0.45 mm wide at that height, or the printer cannot draw them. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="120" viewBox="0 0 100 120">
+  <path fill="#000000" d="M50 4 L74 36 L63 36 L84 64 L72 64 L94 96 L58 96 L58 114 L42 114 L42 96 L6 96 L28 64 L16 64 L37 36 L26 36 Z"/>
+</svg>

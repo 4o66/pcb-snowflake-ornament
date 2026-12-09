@@ -1,0 +1,14 @@
+{
+  "_comment": "Edit these to make your own ornament, then run: python build.py. Paths are relative to this folder. See README.md and ai-prompt.md.",
+  "name": "pcb-snowflake",
+  "title": "PCB snowflake ornament",
+  "text": "2026",
+  "logo": "logo.svg",
+  "logo_height": 6.2,
+  "logo_text_gap": 2.0,
+  "font": "fonts/Inconsolata-Bold.ttf",
+  "text_cap_height": 3.5,
+  "text_max_width": 11.0,
+  "makers_mark": true,
+  "filaments": {"white": 1, "green": 2, "black": 3, "yellow": 4}
+}

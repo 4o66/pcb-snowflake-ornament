@@ -1,0 +1,11 @@
+# Python 3.10 or newer
+numpy>=1.24
+shapely>=2.0
+manifold3d>=3.0
+svgelements>=1.9
+fonttools>=4.40
+ezdxf>=1.1
+pypdf>=4.0
+pillow>=10.0
+# images only (python build.py --no-images skips them)
+pyvista>=0.43
