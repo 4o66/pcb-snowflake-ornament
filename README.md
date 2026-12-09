@@ -91,7 +91,8 @@ layer. From the bed up:
 
 The drawings show it in sections: `drawings/pcb-snowflake-drawings.pdf`.
 
-![Drawing, sheet 1](images/pcb-snowflake-7-drawing.png)
+![Drawing, sheet 1](images/pcb-snowflake-7-drawing-sheet1.png)
+![Drawing, sheet 2](images/pcb-snowflake-8-drawing-sheet2.png)
 
 ## Files
 

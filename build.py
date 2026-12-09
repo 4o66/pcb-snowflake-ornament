@@ -79,8 +79,9 @@ def main(argv):
         else:
             idir = os.path.join(ROOT, "images")
             out = render.render_all(solids, idir, name)
-            p = render.sheet_preview(svgs[0], os.path.join(idir, "%s-7-drawing.png" % name))
-            print("  wrote %d images" % (len(out) + (1 if p else 0)))
+            sheets = [render.sheet_preview(svg, os.path.join(idir, "%s-%d-drawing-sheet%d.png" % (name, 7 + i, i + 1)))
+                      for i, svg in enumerate(svgs)]
+            print("  wrote %d images" % (len(out) + len([x for x in sheets if x])))
 
     if "--release" in argv:
         ver = open(os.path.join(ROOT, "VERSION")).read().strip()
