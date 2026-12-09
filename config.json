@@ -1,5 +1,5 @@
 {
-  "_comment": "Edit these to make your own ornament, then run: python build.py. Paths are relative to this folder. See README.md and ai-prompt.md.",
+  "_comment": "Edit these to make your own ornament, then run: python build.py. Any change to the design needs makers_mark false (LICENSE.md). Paths are relative to this folder. See README.md and ai-prompt.md.",
   "name": "pcb-snowflake",
   "title": "PCB snowflake ornament",
   "text": "2026",

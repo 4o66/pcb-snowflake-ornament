@@ -40,12 +40,15 @@ same mark wherever it appears in the models, drawings and images).
 Copyright (c) 2026 4o66. All rights reserved.
 
 You may reproduce the maker's mark only as presented on this model: unmodified, at its size, in its
-place at the center of the back, in prints and files of this ornament. That includes versions you build
-with this code after changing only the settings in `config.json` (text, logo, filament order).
+place at the center of the back, in prints and files of this ornament as published here.
+
+Any change to the design requires the mark to be removed. That includes changing the text, the logo or
+any other part of the shape, by `config.json` or by changing the code. Turn the mark off with
+`"makers_mark": false` in `config.json`. Removing the mark and making no other change is also allowed.
+Choosing which filament slot each color loads from (`"filaments"`) is not a change to the design.
 
 You may not modify the mark, use it separately from this ornament, put it on any other model, or use it
-in a way that suggests 4o66 made or endorses your version. If you change the ornament in any other way,
-turn the mark off (`"makers_mark": false` in `config.json`) before you share or sell it.
+in a way that suggests 4o66 made or endorses your version.
 
 ## 4. The font: SIL Open Font License 1.1
 

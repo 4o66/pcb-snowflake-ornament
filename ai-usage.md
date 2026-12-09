@@ -26,6 +26,12 @@
 
 - **Geometry**: `build.py` checks every color is a closed, oriented, valid solid, and warns when the chip
   art comes near the chip's edge or the pin-1 dot.
+- **Maker's mark rule**: `build.py` compares each color's volume with the published design and stops if
+  the design was changed while the mark is still on. Tested both ways: changing the text with the mark on
+  stops the build; the same change with the mark off builds.
+- **Renders**: coincident faces between the inlays and the board made green flicker along diagonal traces
+  in the renders (a display artifact, not in the model); the renderer now resolves them, checked in
+  close-ups.
 - **Drawings**: the drawing's regions are checked against the solids' volumes (within 0.5 %), and every
   label against the geometry, the other labels and the other callouts' leaders; nothing may overlap.
 - **Against the earlier version**: the board and gold match the earlier build exactly in volume; the text

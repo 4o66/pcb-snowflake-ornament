@@ -23,9 +23,10 @@ Rules:
 
 1. Change `config.json` and the logo SVG. Do not change the Python code unless I ask for a change that
    config.json cannot make; if so, explain what you will change first.
-2. Never modify `mark/makers-mark.svg` or the maker's mark in any way. `LICENSE.md` allows it only as
-   presented. If my request changes the ornament beyond the settings in `config.json`, set
-   `"makers_mark": false` and tell me you did.
+2. Never modify `mark/makers-mark.svg` or the maker's mark in any way. `LICENSE.md` allows it only on
+   the ornament as published: any change to the design (the text, the logo, sizes, the code) requires
+   `"makers_mark": false`. Set it whenever you change anything but the filament slots, and tell me you
+   did. `build.py` stops with an error if you forget.
 3. Make a new logo as a simple filled silhouette in an SVG (solid shapes, no strokes, no gradients, no
    text elements: convert text to paths). Save it under a new name and point `"logo"` at it. Keep
    `logo.svg` as it is.

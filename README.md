@@ -58,8 +58,9 @@ python build.py
 - `"logo"`: an SVG file. Only its filled outline is used, scaled to `logo_height` (6.2 mm). `logo.svg` is
   a plain Christmas tree; replace it with any silhouette. Keep its parts at least 0.45 mm wide at that
   size. `"text": ""` leaves only the logo, centered.
-- `"makers_mark"`: `true` keeps the small Quill and Gear on the back. Read the license below before you
-  share a changed ornament.
+- `"makers_mark"`: the small Quill and Gear on the back. **Any change to the design (text, logo or
+  anything else) requires `"makers_mark": false`**: the license allows the mark only on the ornament as
+  published. `build.py` stops if the mark is on and the design differs from the published one.
 - `"filaments"`: which filament slot each color goes to.
 
 `build.py` warns when the art comes too close to the chip's edge or the pin-1 dot, and checks that every
@@ -106,7 +107,8 @@ The drawings show it in sections: `drawings/pcb-snowflake-drawings.pdf`.
 - The ornament design and its files (`models/`, `drawings/`, `images/`, `logo.svg`): CC BY 4.0. Credit
   "PCB snowflake ornament by 4o66".
 - The maker's mark: copyright 4o66, all rights reserved. It may be used only as presented on this model,
-  unmodified. Changing only `config.json` settings keeps it allowed; for any other change, turn it off.
+  unmodified. Any change to the design requires removing it; removing it and changing nothing else is
+  allowed.
 - The font: SIL Open Font License 1.1.
 
 Full terms: `LICENSE.md`. How AI was used to make this: `ai-usage.md`.

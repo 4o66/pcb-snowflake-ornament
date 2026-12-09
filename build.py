@@ -25,6 +25,10 @@ RELEASE_FILES = ["build.py", "config.json", "logo.svg", "requirements.txt", "VER
                  "LICENSE.md", "ai-prompt.md", "ai-usage.md", "mark/makers-mark.svg", "fonts/Inconsolata-Bold.ttf",
                  "fonts/OFL.txt"]
 check = drawing.check
+# The published design, by volume of each color (mm3). The maker's mark may appear only on this design
+# (LICENSE.md): any change to the text, the logo or the shape changes these, and the build then stops
+# unless "makers_mark" is false. Changing only the filament slots does not change them.
+AS_PUBLISHED = {"green": 3100.01, "yellow": 524.71, "black": 209.64, "white": 122.76}
 
 
 def main(argv):
@@ -41,6 +45,13 @@ def main(argv):
         check(closed and m.status() == mf.Error.NoError,
               "%-6s %8.1f mm3, %6d triangles, closed and valid" % (c, m.volume(), len(f)))
         meshes[c] = (v, f)
+    if cfg["makers_mark"]:
+        changed = [c for c in G.COLORS if abs(solids[c].volume() - AS_PUBLISHED[c]) > 0.05]
+        if changed:
+            print("\nSTOP: the design differs from the published one (%s), and the maker's mark is on.\n"
+                  "LICENSE.md allows the mark only on the published design. Set \"makers_mark\": false in\n"
+                  "config.json and build again." % ", ".join(changed))
+            return 2
     b = solids["green"].bounding_box()
     print("  size %.1f x %.1f x %.1f mm" % (b[3] - b[0], b[4] - b[1], G.BOARD + G.CHIP_H))
 

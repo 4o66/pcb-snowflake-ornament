@@ -30,6 +30,8 @@ def meshes(solids):
 
 def _plotter():
     import pyvista as pv
+    import vtk
+    vtk.vtkMapper.SetResolveCoincidentTopologyToPolygonOffset()
     p = pv.Plotter(off_screen=True, window_size=SIZE, lighting="none")
     p.set_background(BG[0], top=BG[1])
     p.add_light(pv.Light(light_type="headlight", intensity=0.55))
@@ -48,7 +50,11 @@ def _add(p, ms, offsets=None, flip=False):
         if offsets:
             mm = mm.translate((0, 0, offsets.get(c, 0)), inplace=False)
         met, rough = PBR[c]
-        p.add_mesh(mm, color=COL[c], pbr=True, metallic=met, roughness=rough, smooth_shading=False)
+        a = p.add_mesh(mm, color=COL[c], pbr=True, metallic=met, roughness=rough, smooth_shading=False)
+        if c != "green":
+            # the inlays share walls and faces with the board exactly; pull them toward the camera so the
+            # renderer does not let green flicker through along their edges (a display artifact only)
+            a.mapper.SetRelativeCoincidentTopologyPolygonOffsetParameters(-0.5, -1.0)
 
 
 def _shot(p, path, pos, focal, up=(0, 1, 0), angle=30.0, parallel=None):
