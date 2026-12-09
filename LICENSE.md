@@ -34,8 +34,9 @@ by 4o66". This license does not cover the maker's mark (section 3).
 
 ## 3. The maker's mark: all rights reserved, use only as presented
 
-The maker's mark is the small Quill and Gear on the back of the ornament (`mark/4o66.svg`, and the same
-mark wherever it appears in the models, drawings and images). The code lets you put your own mark in its
+The maker's mark is the small Quill and Gear on the back of the ornament (`mark/4o66.svg`, its outline in the
+drawings' title block, `mark/4o66-outline.svg`, and the same mark wherever it appears in the models,
+drawings and images). The code lets you put your own mark in its
 place (`"makers_mark"` in `config.json`); this section covers 4o66's mark only, not yours.
 
 Copyright (c) 2026 4o66. All rights reserved.

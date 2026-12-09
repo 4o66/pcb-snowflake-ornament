@@ -22,7 +22,7 @@ from snowflake import geometry as G
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RELEASE_FILES = ["build.py", "config.json", "logo.svg", "requirements.txt", "VERSION", "README.md",
-                 "LICENSE.md", "ai-prompt.md", "ai-usage.md", "mark/4o66.svg", "fonts/Inconsolata-Bold.ttf",
+                 "LICENSE.md", "ai-prompt.md", "ai-usage.md", "mark/4o66.svg", "mark/4o66-outline.svg", "fonts/Inconsolata-Bold.ttf",
                  "fonts/OFL.txt"]
 check = drawing.check
 # The published design, by volume of each color (mm3). 4o66's maker's mark may appear only on this design

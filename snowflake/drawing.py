@@ -18,6 +18,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 from . import arms
+from . import config
 from . import art as A
 from . import geometry as G
 from .art import polys as _polys
@@ -363,7 +364,24 @@ def title_block(sh, cfg, vols, sheet_no, W, H, top):
     sh.text(c2 + 4, ty + 13, 3.2, "Drawn by build.py")
     sh.text(c2 + 4, ty + 19, 3.2, "Model: CC BY 4.0. Maker's mark: see LICENSE.md")
     sh.text(c2 + 4, ty + 25, 3.2, "© 2026 4o66")
+    if A.is_4o66_mark(cfg):
+        # 4o66's Quill and Gear, the monochrome outline, stroke only, at the right end of the title block.
+        # Only on the published design: a changed design carries its own mark, or none (LICENSE.md).
+        h = TITLE_H - 6.0
+        for pts in outline_loops(config.path("mark/4o66-outline.svg")):
+            sh.line([(R - 4 - h * 0.7163 + x * h / 100, ty + 3 + y * h / 100) for x, y in pts + pts[:1]],
+                    0.2, blk)
     return ty
+
+
+def outline_loops(path):
+    """The closed polylines of an outline SVG written as M x y L x y ... Z paths, in its own units."""
+    import re
+    out = []
+    for d in re.findall(r'<path d="([^"]+)"', open(path).read()):
+        nums = [float(v) for v in re.findall(r"-?[0-9.]+", d)]
+        out.append(list(zip(nums[0::2], nums[1::2])))
+    return out
 
 
 def finish(sh, name, ty, outdir, title):
