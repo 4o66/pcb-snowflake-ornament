@@ -2,6 +2,8 @@
 
 ![The ornament](images/pcb-snowflake-1-hero.png)
 
+On Printables, with photos of a printed one: https://www.printables.com/model/1948211-pcb-snowflake
+
 A flat Christmas ornament in four colors, drawn as a circuit board: eight arms of green board with gold
 pads and plated vias, a white trace down every branch, and a black chip in the middle with a Christmas
 tree and the year on top. The back has its own traces, running into gold blind vias under the chip pins,
