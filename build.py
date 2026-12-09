@@ -17,17 +17,17 @@ import zipfile
 
 import manifold3d as mf
 
-from snowflake import config, drawing, export3d
+from snowflake import art, config, drawing, export3d
 from snowflake import geometry as G
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RELEASE_FILES = ["build.py", "config.json", "logo.svg", "requirements.txt", "VERSION", "README.md",
-                 "LICENSE.md", "ai-prompt.md", "ai-usage.md", "mark/makers-mark.svg", "fonts/Inconsolata-Bold.ttf",
+                 "LICENSE.md", "ai-prompt.md", "ai-usage.md", "mark/4o66.svg", "fonts/Inconsolata-Bold.ttf",
                  "fonts/OFL.txt"]
 check = drawing.check
-# The published design, by volume of each color (mm3). The maker's mark may appear only on this design
+# The published design, by volume of each color (mm3). 4o66's maker's mark may appear only on this design
 # (LICENSE.md): any change to the text, the logo or the shape changes these, and the build then stops
-# unless "makers_mark" is false. Changing only the filament slots does not change them.
+# unless the mark is off or swapped for your own. Changing only the filament slots does not change them.
 AS_PUBLISHED = {"green": 3100.01, "yellow": 524.71, "black": 209.64, "white": 122.76}
 
 
@@ -45,13 +45,18 @@ def main(argv):
         check(closed and m.status() == mf.Error.NoError,
               "%-6s %8.1f mm3, %6d triangles, closed and valid" % (c, m.volume(), len(f)))
         meshes[c] = (v, f)
-    if cfg["makers_mark"]:
+    if art.is_4o66_mark(cfg):
         changed = [c for c in G.COLORS if abs(solids[c].volume() - AS_PUBLISHED[c]) > 0.05]
+        if cfg["makers_mark_height"]:
+            changed.append("makers_mark_height")
         if changed:
-            print("\nSTOP: the design differs from the published one (%s), and the maker's mark is on.\n"
-                  "LICENSE.md allows the mark only on the published design. Set \"makers_mark\": false in\n"
-                  "config.json and build again." % ", ".join(changed))
+            print("\nSTOP: the design differs from the published one (%s), and 4o66's maker's mark is on.\n"
+                  "LICENSE.md allows that mark only on the published design, unmodified. In config.json, set\n"
+                  "\"makers_mark\" to your own SVG, or to false, and build again." % ", ".join(changed))
             return 2
+        print("  maker's mark: 4o66's, on the published design")
+    elif cfg["makers_mark"]:
+        print("  maker's mark: %s" % cfg["makers_mark"])
     b = solids["green"].bounding_box()
     print("  size %.1f x %.1f x %.1f mm" % (b[3] - b[0], b[4] - b[1], G.BOARD + G.CHIP_H))
 

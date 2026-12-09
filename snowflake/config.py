@@ -15,7 +15,8 @@ DEFAULTS = {
     "font": "fonts/Inconsolata-Bold.ttf",
     "text_cap_height": 3.5,
     "text_max_width": 11.0,
-    "makers_mark": True,
+    "makers_mark": "mark/4o66.svg",      # an SVG of the mark for the back, or false for none
+    "makers_mark_height": None,          # None: the SVG's own size in mm; a number: scale it to this height
     "filaments": {"white": 1, "green": 2, "black": 3, "yellow": 4},
 }
 
@@ -34,4 +35,6 @@ def load(fn="config.json"):
         if unknown:
             raise ValueError("config.json: unknown keys %s" % sorted(unknown))
         cfg.update(user)
+    if cfg["makers_mark"] is True:
+        cfg["makers_mark"] = DEFAULTS["makers_mark"]
     return cfg

@@ -26,14 +26,18 @@
 
 - **Geometry**: `build.py` checks every color is a closed, oriented, valid solid, and warns when the chip
   art comes near the chip's edge or the pin-1 dot.
-- **Maker's mark rule**: `build.py` compares each color's volume with the published design and stops if
-  the design was changed while the mark is still on. Tested both ways: changing the text with the mark on
-  stops the build; the same change with the mark off builds.
+- **Maker's mark rule**: `build.py` recognizes 4o66's mark by its SHA-256 (wherever the file is copied),
+  compares each color's volume with the published design, and stops if the design was changed, or the
+  mark resized, while that mark is on. Tested: changing the text with the mark on stops the build, as do
+  a resized mark and a renamed copy of it; the same text change builds with the mark off or with another
+  SVG as the mark; an oversized mark warns that it reaches the back traces.
 - **Renders**: coincident faces between the inlays and the board made green flicker along diagonal traces
   in the renders (a display artifact, not in the model); the renderer now resolves them, checked in
   close-ups.
 - **Drawings**: the drawing's regions are checked against the solids' volumes (within 0.5 %), and every
   label against the geometry, the other labels and the other callouts' leaders; nothing may overlap.
+  The chip, blind-via and maker's-mark leaders are routed through the open gaps between arms and
+  checked to cross no arm, trace or pad past the chip's pad.
 - **Against the earlier version**: the board and gold match the earlier build exactly in volume; the text
   outline matches the earlier FreeCAD-made text to within 0.01 mm of its bounds; the maker's mark matches
   the master-derived mark to 0.001 mm² in area.

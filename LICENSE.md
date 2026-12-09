@@ -34,8 +34,9 @@ by 4o66". This license does not cover the maker's mark (section 3).
 
 ## 3. The maker's mark: all rights reserved, use only as presented
 
-The maker's mark is the small Quill and Gear on the back of the ornament (`mark/makers-mark.svg`, and the
-same mark wherever it appears in the models, drawings and images).
+The maker's mark is the small Quill and Gear on the back of the ornament (`mark/4o66.svg`, and the same
+mark wherever it appears in the models, drawings and images). The code lets you put your own mark in its
+place (`"makers_mark"` in `config.json`); this section covers 4o66's mark only, not yours.
 
 Copyright (c) 2026 4o66. All rights reserved.
 
@@ -43,8 +44,9 @@ You may reproduce the maker's mark only as presented on this model: unmodified, 
 place at the center of the back, in prints and files of this ornament as published here.
 
 Any change to the design requires the mark to be removed. That includes changing the text, the logo or
-any other part of the shape, by `config.json` or by changing the code. Turn the mark off with
-`"makers_mark": false` in `config.json`. Removing the mark and making no other change is also allowed.
+any other part of the shape, by `config.json` or by changing the code. In `config.json`, set
+`"makers_mark"` to your own mark's SVG, or to `false`. Removing the mark, or replacing it with your own,
+and making no other change is also allowed.
 Choosing which filament slot each color loads from (`"filaments"`) is not a change to the design.
 
 You may not modify the mark, use it separately from this ornament, put it on any other model, or use it

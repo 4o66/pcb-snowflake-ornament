@@ -3,7 +3,9 @@
 - svg_geom(path): the filled shapes of an SVG, y up, in the file's own units (each path even-odd).
 - text_geom(text, font, cap_height): text outlines from a TrueType font, the cap height in mm.
 - chip_art(cfg): the logo over the text, centered on the chip top; checked to fit.
+- makers_mark(cfg): the mark for the back, from any SVG.
 """
+import hashlib
 import math
 
 import numpy as np
@@ -166,13 +168,36 @@ def chip_art(cfg):
     return dict(logo=logo, text=t, warnings=warn)
 
 
+# 4o66's maker's mark, as published. LICENSE.md allows it only on the published design, unmodified; build.py
+# recognizes the file by this hash wherever it is copied, and enforces that.
+MARK_4O66_SHA256 = "9be549d6e00a680bcd3623b3127d9fe8fcaef0a428681da2249db1bf545d382e"
+
+
+def is_4o66_mark(cfg):
+    p = cfg.get("makers_mark")
+    if not p:
+        return False
+    with open(config.path(p), "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest() == MARK_4O66_SHA256
+
+
 def makers_mark(cfg):
-    """The maker's mark as presented (mark/makers-mark.svg, its own size in mm), centered on the origin,
-    mirrored so it reads correctly from the back of the ornament. None if turned off in config.json."""
-    if not cfg.get("makers_mark", True):
+    """The maker's mark (the SVG named by "makers_mark"), centered on the origin and mirrored so it reads
+    correctly from the back of the ornament. None if "makers_mark" is false.
+
+    At the SVG's own size in mm, centered on the middle of its viewBox, unless "makers_mark_height" is set:
+    then its outline is scaled to that height and centered on its own bounds."""
+    if not cfg.get("makers_mark"):
         return None
-    p = config.path("mark/makers-mark.svg")
+    p = config.path(cfg["makers_mark"])
     doc = SVG.parse(p, ppi=25.4)
-    # the file is drawn in mm with the gear's center in the middle of its square viewBox
-    m = affinity.translate(svg_geom(p), -doc.width / 2, doc.height / 2)
+    m = svg_geom(p)
+    if cfg.get("makers_mark_height"):
+        b = m.bounds
+        k = cfg["makers_mark_height"] / (b[3] - b[1])
+        m = affinity.scale(m, k, k, origin=((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))
+        b = m.bounds
+        m = affinity.translate(m, -(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2)
+    else:
+        m = affinity.translate(m, -doc.width / 2, doc.height / 2)
     return affinity.scale(m, -1, 1, origin=(0, 0))

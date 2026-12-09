@@ -208,9 +208,16 @@ def layers(cfg):
     }
     if not a["text"].is_empty:
         L["text"] = (a["text"], top - TEXT_D, top, "white")
+    warn = list(a["warnings"])
     if mark is not None:
         L["makers mark"] = (mark, 0, LH, "white")
-    return L, dict(body=body, gold=gold, holes=holes, loop_c=g["loop_c"], warnings=a["warnings"])
+        # the mark sits in the middle of the back, inside the back traces and the blind vias
+        near = L["traces back"][0].union(L["blind vias"][0])
+        if mark.distance(near) < ART_MARGIN:
+            b = mark.bounds
+            warn.append("maker's mark (%.1f x %.1f mm) comes within %.1f mm of the back traces or blind vias: "
+                        "make it smaller (makers_mark_height)" % (b[2] - b[0], b[3] - b[1], ART_MARGIN))
+    return L, dict(body=body, gold=gold, holes=holes, loop_c=g["loop_c"], warnings=warn)
 
 
 def ornament(cfg):

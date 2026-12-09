@@ -18,6 +18,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 from . import arms
+from . import art as A
 from . import geometry as G
 from .art import polys as _polys
 
@@ -535,15 +536,58 @@ def sheet2(cfg, L, info, regs, vols, outdir):
     sh.text(P(x1, 0)[0], 33.0, 3.5, "BACK VIEW  1:1", bold=True)
     sh.dim(P(x1, y0), P(x0, y0), (0, 10), W)
     cutting_plane(sh, P(BB, y1 + 5), P(BB, y0 - 5), "B", (1, 0))
-    sh.callout(P(-G.VIA_AT, 0), (150.0, 58.0),
+    # Both leaders leave the chip's pad through the open gap between the right-hand arm and the one above it,
+    # the mark's more steeply, so they never cross. Past the pad they cross no arm, trace or via (checked
+    # below); inside the pad a thin leader may cross a back trace.
+    pad = box(-arms.SQ, -arms.SQ, arms.SQ, arms.SQ)
+    vias = polys(L["blind vias"][0])
+    mark = L["makers mark"][0] if "makers mark" in L else None
+    LX = 149.0                                     # where a leader meets a label that starts at x = 150
+
+    def obstacles(skip):
+        g = [body.difference(pad.buffer(0.01))] + [v for v in vias if v is not skip]
+        if mark is not None and skip is not mark:
+            g.append(mark)
+        return placed(M(unary_union(g)), ox, oy, s)
+
+    def route(cands, skip, up, angles):
+        """(target, label y) for the first candidate whose 22.5 degree leader is clear; the label's y follows."""
+        best = None
+        for deg in angles:
+            t = math.tan(math.radians(deg))
+            for c in cands:
+                tx, ty = P(*c)
+                ly = ty - (LX - tx) * t if up else ty + (LX - tx) * t
+                hit = LineString([(tx, ty), (LX, ly)]).intersection(obstacles(skip(c))).length
+                if best is None or hit < best[0] - 1e-9:
+                    best = (hit, (tx, ty), ly + 0.27 * 3.0)
+            if best[0] < 1e-6:
+                break
+        return best
+
+    vc = [(v.centroid.x, v.centroid.y) for v in vias]
+    hv, vt, vy = route(vc, lambda c: min(vias, key=lambda v: v.centroid.distance(Point(c))), True,
+                        (20.0, 17.5, 22.5, 15.0))
+    via_lead = sh.n + 1
+    sh.callout(vt, (150.0, vy),
                ["12 BLIND VIAS Ø%s UNDER THE CHIP PINS, YELLOW %s" % (fmt(2 * G.VIA_R), zr(0, G.FACE_H)),
                 "BACK TRACES: ONE LINE 0.42 WIDE, %s (WHITE)" % zr(0, G.LH),
                 "STRAIGHT ARMS END UNDER THE CENTER PIN, DIAGONAL ARMS UNDER THE ±%s PINS" % fmt(G.PIN_C)])
-    if "makers mark" in L:
-        mb = L["makers mark"][0].bounds
-        sh.callout(P(1.2, -2.5), (150.0, 78.0),
+    check(hv < 1e-6, "back view: the blind-via callout's leader leaves through the gap between two arms, "
+          "past the pad crossing no arm, trace, via or mark (%.2f mm on them)" % hv)
+    if mark is not None:
+        mb = mark.bounds
+        inside = mark.buffer(-0.1)
+        grid = [(mb[0] + (mb[2] - mb[0]) * i / 12, mb[1] + (mb[3] - mb[1]) * j / 12)
+                for i in range(13) for j in range(13)]
+        mc = [c for c in grid if inside.contains(Point(c))] or [(mark.centroid.x, mark.centroid.y)]
+        hm, mt, my = route(mc, lambda c: mark, True, (32.0, 30.0, 34.0, 28.0, 36.0))
+        own = "SEE LICENSE.md" if A.is_4o66_mark(cfg) else "(%s)" % cfg["makers_mark"]
+        sh.callout(mt, (150.0, my),
                    ["MAKER'S MARK %.1f x %.1f, ONE LAYER %s (WHITE)" % (mb[2] - mb[0], mb[3] - mb[1], zr(0, G.LH)),
-                    "MIRRORED: READS CORRECTLY FROM THE BACK. SEE LICENSE.md"])
+                    "MIRRORED: READS CORRECTLY FROM THE BACK. " + own])
+        check(hm < 1e-6, "back view: the maker's mark callout's leader leaves through the gap between two "
+              "arms, past the pad crossing no arm, trace or via (%.2f mm on them)" % hm)
 
     # ---- section B-B, 10:1, the middle 20 mm
     sec = section(regs, "x", BB)

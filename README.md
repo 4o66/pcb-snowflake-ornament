@@ -58,12 +58,19 @@ python build.py
 - `"logo"`: an SVG file. Only its filled outline is used, scaled to `logo_height` (6.2 mm). `logo.svg` is
   a plain Christmas tree; replace it with any silhouette. Keep its parts at least 0.45 mm wide at that
   size. `"text": ""` leaves only the logo, centered.
-- `"makers_mark"`: the small Quill and Gear on the back. **Any change to the design (text, logo or
-  anything else) requires `"makers_mark": false`**: the license allows the mark only on the ornament as
-  published. `build.py` stops if the mark is on and the design differs from the published one.
+- `"makers_mark"`: the small mark in the middle of the back: an SVG file, or `false` for none. It ships
+  with 4o66's Quill and Gear (`mark/4o66.svg`). **Any change to the design (text, logo or anything else)
+  means swapping in your own mark, or `false`**: the license allows 4o66's mark only on the ornament as
+  published, unmodified. `build.py` stops if 4o66's mark is on and the design differs from the published
+  one.
+- `"makers_mark_height"`: `null` uses your mark's SVG at its own size in mm; a number scales its outline
+  to that height. It is printed as one white layer, mirrored so it reads from the back. Like the logo,
+  draw it as a filled silhouette with parts at least 0.45 mm wide; up to about 10 mm fits inside the back
+  traces (the build warns if it does not).
 - `"filaments"`: which filament slot each color goes to.
 
-`build.py` warns when the art comes too close to the chip's edge or the pin-1 dot, and checks that every
+`build.py` warns when the art comes too close to the chip's edge or the pin-1 dot, or the mark to the
+back traces, and checks that every
 part is a closed, valid solid. It writes:
 
 - `models/`: the 3MF and the four STLs
@@ -107,9 +114,9 @@ The drawings show it in sections: `drawings/pcb-snowflake-drawings.pdf`.
 - Code (`build.py`, `snowflake/`): MIT.
 - The ornament design and its files (`models/`, `drawings/`, `images/`, `logo.svg`): CC BY 4.0. Credit
   "PCB snowflake ornament by 4o66".
-- The maker's mark: copyright 4o66, all rights reserved. It may be used only as presented on this model,
-  unmodified. Any change to the design requires removing it; removing it and changing nothing else is
-  allowed.
+- 4o66's maker's mark (`mark/4o66.svg`): copyright 4o66, all rights reserved. It may be used only as
+  presented on this model, unmodified. Any change to the design requires removing it or replacing it
+  with your own; removing or replacing it and changing nothing else is allowed.
 - The font: SIL Open Font License 1.1.
 
 Full terms: `LICENSE.md`. How AI was used to make this: `ai-usage.md`.

@@ -23,13 +23,15 @@ Rules:
 
 1. Change `config.json` and the logo SVG. Do not change the Python code unless I ask for a change that
    config.json cannot make; if so, explain what you will change first.
-2. Never modify `mark/makers-mark.svg` or the maker's mark in any way. `LICENSE.md` allows it only on
-   the ornament as published: any change to the design (the text, the logo, sizes, the code) requires
-   `"makers_mark": false`. Set it whenever you change anything but the filament slots, and tell me you
-   did. `build.py` stops with an error if you forget.
-3. Make a new logo as a simple filled silhouette in an SVG (solid shapes, no strokes, no gradients, no
-   text elements: convert text to paths). Save it under a new name and point `"logo"` at it. Keep
-   `logo.svg` as it is.
+2. Never modify `mark/4o66.svg`, 4o66's maker's mark, in any way, and never resize it. `LICENSE.md`
+   allows it only on the ornament as published: any change to the design (the text, the logo, sizes,
+   the code) requires replacing it with my own mark (an SVG; set `"makers_mark"` to its path and
+   `"makers_mark_height"` to its height in mm, about 5) or setting `"makers_mark": false`. Do one of
+   those whenever you change anything but the filament slots, and tell me which. `build.py` stops with
+   an error if you forget.
+3. Make a new logo or mark as a simple filled silhouette in an SVG (solid shapes, no strokes, no gradients, no
+   text elements: convert text to paths). Save it under a new name and point `"logo"` (or
+   `"makers_mark"`) at it. Keep `logo.svg` as it is.
 4. After every change, run `python build.py --no-images` and read its output. Fix every `WARNING` and
    `FAIL` before you finish: a warning about the art and the chip's edge means the art is too big.
 5. Then look at the result: render `drawings/pcb-snowflake-sheet1.svg` or run `python build.py` and look
@@ -41,4 +43,5 @@ My ornament:
 
 - Text on the chip (or "none"): ...
 - Logo (describe it, or give the path of an SVG file I have): ...
+- Maker's mark on the back (my own SVG, describe one, or "none"): ...
 - Filament slots, if not 1 white, 2 green, 3 black, 4 yellow: ...

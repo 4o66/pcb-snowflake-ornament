@@ -1,5 +1,5 @@
 {
-  "_comment": "Edit these to make your own ornament, then run: python build.py. Any change to the design needs makers_mark false (LICENSE.md). Paths are relative to this folder. See README.md and ai-prompt.md.",
+  "_comment": "Edit these to make your own ornament, then run: python build.py. Any change to the design needs 4o66's mark swapped for your own SVG, or makers_mark false (LICENSE.md). Paths are relative to this folder. See README.md and ai-prompt.md.",
   "name": "pcb-snowflake",
   "title": "PCB snowflake ornament",
   "text": "2026",
@@ -9,6 +9,7 @@
   "font": "fonts/Inconsolata-Bold.ttf",
   "text_cap_height": 3.5,
   "text_max_width": 11.0,
-  "makers_mark": true,
+  "makers_mark": "mark/4o66.svg",
+  "makers_mark_height": null,
   "filaments": {"white": 1, "green": 2, "black": 3, "yellow": 4}
 }
